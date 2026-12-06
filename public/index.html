@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi Despensa</title>
+  <meta name="theme-color" content="#0d0f1f" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Despensa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo animado: manchas de color que se ven a través del vidrio -->
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+    <div class="grain"></div>
+  </div>
+
+  <main class="app">
+    <header class="top glass reveal">
+      <div class="brand">
+        <div class="logo">🛒</div>
+        <div>
+          <h1>Mi Despensa</h1>
+          <p class="sub">Inventario de la compra, ordenado solo</p>
+          <span class="sync" id="sync" hidden></span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-lbl">productos</span></div>
+        <div class="stat warn"><span class="stat-num" id="statLow">0</span><span class="stat-lbl">quedan pocos</span></div>
+        <div class="stat danger"><span class="stat-num" id="statOut">0</span><span class="stat-lbl">sin stock</span></div>
+        <button class="icon-btn" id="notifyBtn" title="Activar avisos del navegador" aria-label="Activar avisos del navegador">🔔</button>
+      </div>
+    </header>
+
+    <section class="alerts glass reveal" id="alerts" hidden>
+      <div class="alerts-head">
+        <div>
+          <h2>⚠️ Hay que reponer</h2>
+          <p class="sub" id="alertsSub"></p>
+        </div>
+        <button class="btn ghost" id="copyList">📋 Copiar lista de compra</button>
+      </div>
+      <div class="chips" id="alertChips"></div>
+    </section>
+
+    <section class="add glass reveal">
+      <form id="addForm" autocomplete="off">
+        <div class="field grow">
+          <label for="name">Producto</label>
+          <input id="name" name="name" placeholder="Ej: leche, manzanas, detergente…" required maxlength="60" />
+          <span class="detect" id="detect" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="qty">Cantidad</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-target="qty" aria-label="Restar">−</button>
+            <input id="qty" name="qty" type="number" min="0" step="any" value="1" inputmode="decimal" />
+            <button type="button" data-step="1" data-target="qty" aria-label="Sumar">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="unit">Unidad</label>
+          <select id="unit" name="unit">
+            <option value="ud">ud</option><option value="kg">kg</option><option value="g">g</option>
+            <option value="L">L</option><option value="ml">ml</option><option value="paq">paquete</option>
+            <option value="lata">lata</option><option value="botella">botella</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="min">Avisar si quedan ≤</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-target="min" aria-label="Restar">−</button>
+            <input id="min" name="min" type="number" min="0" step="any" value="1" inputmode="decimal" />
+            <button type="button" data-step="1" data-target="min" aria-label="Sumar">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cat">Categoría</label>
+          <select id="cat" name="cat"><option value="auto">✨ Automática</option></select>
+        </div>
+        <button class="btn primary" type="submit">Agregar</button>
+      </form>
+    </section>
+
+    <section class="toolbar reveal">
+      <div class="search glass">
+        <span aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="Buscar producto…" />
+      </div>
+      <div class="seg glass" role="tablist" id="filters">
+        <span class="seg-pill" aria-hidden="true"></span>
+        <button role="tab" data-filter="all" class="active">Todos</button>
+        <button role="tab" data-filter="low">Pocos</button>
+        <button role="tab" data-filter="out">Agotados</button>
+      </div>
+    </section>
+
+    <section id="board" class="board"></section>
+  </main>
+
+  <dialog id="editDlg" class="glass dlg">
+    <form method="dialog" id="editForm">
+      <h3>Editar producto</h3>
+      <div class="field"><label for="eName">Nombre</label><input id="eName" required maxlength="60" /></div>
+      <div class="row">
+        <div class="field"><label for="eQty">Cantidad</label><input id="eQty" type="number" min="0" step="any" /></div>
+        <div class="field"><label for="eUnit">Unidad</label><select id="eUnit"></select></div>
+        <div class="field"><label for="eMin">Avisar si ≤</label><input id="eMin" type="number" min="0" step="any" /></div>
+      </div>
+      <div class="field"><label for="eCat">Categoría</label><select id="eCat"></select></div>
+      <div class="dlg-actions">
+        <button class="btn danger-ghost" value="delete" id="eDelete" type="button">Eliminar</button>
+        <span class="spacer"></span>
+        <button class="btn ghost" value="cancel" formnovalidate>Cancelar</button>
+        <button class="btn primary" value="save" id="eSave">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="categories.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
