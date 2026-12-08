@@ -77,5 +77,3 @@ function categorize(name) {
 
 const catById = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 
-// Permite que el bot de WhatsApp (Node.js) use exactamente el mismo categorizador.
-if (typeof module !== 'undefined' && module.exports) module.exports = { CATEGORIES, categorize, normalize, catById };

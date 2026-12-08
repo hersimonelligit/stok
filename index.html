@@ -2,14 +2,16 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Mi Despensa</title>
+  <meta name="description" content="Inventario de la compra que se ordena solo y se sincroniza entre celulares." />
   <meta name="theme-color" content="#0d0f1f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Despensa" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,17 +29,21 @@
     <header class="top glass reveal">
       <div class="brand">
         <div class="logo">🛒</div>
-        <div>
+        <div class="brand-text">
           <h1>Mi Despensa</h1>
           <p class="sub">Inventario de la compra, ordenado solo</p>
           <span class="sync" id="sync" hidden></span>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="installBtn" title="Instalar la app" aria-label="Instalar la app" hidden>📲</button>
+          <button class="icon-btn" id="linkBtn" title="Vincular dispositivos" aria-label="Vincular dispositivos">🔗</button>
+          <button class="icon-btn" id="notifyBtn" title="Activar avisos" aria-label="Activar avisos">🔔</button>
         </div>
       </div>
       <div class="stats">
         <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-lbl">productos</span></div>
         <div class="stat warn"><span class="stat-num" id="statLow">0</span><span class="stat-lbl">quedan pocos</span></div>
         <div class="stat danger"><span class="stat-num" id="statOut">0</span><span class="stat-lbl">sin stock</span></div>
-        <button class="icon-btn" id="notifyBtn" title="Activar avisos del navegador" aria-label="Activar avisos del navegador">🔔</button>
       </div>
     </header>
 
@@ -126,9 +132,43 @@
     </form>
   </dialog>
 
+  <dialog id="linkDlg" class="glass dlg link-dlg">
+    <div class="link-head">
+      <h3>🔗 Vincular dispositivos</h3>
+      <button class="icon-btn small" id="linkClose" aria-label="Cerrar">✕</button>
+    </div>
+
+    <!-- Este dispositivo todavía no comparte la lista -->
+    <div id="linkNew">
+      <p class="sub">Comparte la misma lista entre varios celulares. Se sincronizan solos cada vez que tienen la app abierta.</p>
+      <button class="btn primary wide" id="linkCreate">✨ Compartir mi lista (mostrar QR)</button>
+      <div class="or"><span>o</span></div>
+      <form id="joinForm" class="join" autocomplete="off">
+        <label for="joinCode">¿Te pasaron un código?</label>
+        <div class="join-row">
+          <input id="joinCode" placeholder="ABCDE-23456" maxlength="14" autocapitalize="characters" spellcheck="false" />
+          <button class="btn ghost" type="submit">Unirme</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Ya vinculado: mostrar QR y código para sumar más dispositivos -->
+    <div id="linkHave" hidden>
+      <p class="sub">Escanea este QR con la <b>cámara</b> del otro celular, o escribe el código en su app (🔗 → "¿Te pasaron un código?").</p>
+      <div class="qr" id="qrBox" aria-label="Código QR de vinculación"></div>
+      <div class="code" id="codeText"></div>
+      <p class="peers" id="linkPeers"></p>
+      <div class="dlg-actions">
+        <button class="btn ghost" id="shareLink">📤 Enviar enlace</button>
+        <span class="spacer"></span>
+        <button class="btn danger-ghost" id="unlinkBtn">Desvincular</button>
+      </div>
+    </div>
+  </dialog>
+
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
   <script src="categories.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

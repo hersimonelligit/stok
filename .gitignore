@@ -1,17 +1,8 @@
-# Datos privados: inventario y sesión de WhatsApp (¡nunca subirlos!)
-datos/
-bot/datos/
-*.db
-*.db-shm
-*.db-wal
-
-# Dependencias (se instalan solas al iniciar)
-node_modules/
-
 # Configuración local de Claude Code
 .claude/
 
-# Sistema
+# Dependencias y temporales
+node_modules/
 __pycache__/
 *.pyc
 .DS_Store

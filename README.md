@@ -1,127 +1,102 @@
 # 🛒 Mi Despensa
 
-App para llevar el inventario de la compra de la casa, con un **bot de WhatsApp**.
+**App para celular** que lleva el inventario de la compra de la casa.
 
-- Los productos se **ordenan solos en su categoría** (lácteos, limpieza, verduras…).
+- Escribes "leche", "detergente" o "manzanas" y cada producto **se ordena solo en su categoría**.
 - Avisa qué productos **no tienen stock** y cuáles quedan pocos.
-- Diseño "vidrio" con animaciones suaves, pensado para el celular.
-- Varias personas comparten la misma lista, que se actualiza sola.
-- **Gratis**: sin cuentas, sin servicios de pago. Los datos se guardan en un archivo
-  en tu propio equipo (`datos/despensa.db`).
+- **Varios celulares comparten la misma lista**: se vinculan una vez con un QR y
+  después se sincronizan solos.
+- Funciona **sin internet** (los cambios se sincronizan al volver la conexión).
+- **Gratis**, sin cuentas ni registros. Diseño "vidrio" con animaciones suaves.
 
-## 🤖 Bot de WhatsApp
+## 📲 Instalar (1 minuto)
 
-Escríbele al número vinculado (o a ti mismo, en el chat "Tú"):
+Abre este enlace en el celular:
 
-| Mensaje | Qué hace |
+### 👉 https://hersimonelligit.github.io/stok/
+
+**Android (Chrome)**
+1. Abre el enlace.
+2. Toca el botón **📲** de la app, o el menú **⋮** → **Instalar app** / **Agregar a la pantalla principal**.
+3. Listo: aparece el ícono 🛒 **Despensa** junto a tus otras apps.
+
+**iPhone (Safari)**
+1. Abre el enlace **en Safari**.
+2. Toca **Compartir** (el cuadrado con la flecha ⬆️) → **Agregar a inicio** → **Agregar**.
+3. Listo: abre la app desde el ícono 🛒 **Despensa**.
+
+## 🔗 Compartir la lista con otros celulares
+
+En el **primer celular**:
+1. Abre la app y toca **🔗** (arriba a la derecha).
+2. Toca **"Compartir mi lista (mostrar QR)"**.
+
+En **cada celular que se quiera sumar** (con la app ya instalada):
+
+- **Android:** escanea el QR con la **cámara**, abre el enlace y acepta.
+- **iPhone:** abre la app → **🔗** → escribe el **código** que aparece debajo del QR
+  (por ejemplo `ABCDE-23456`) → **Unirme**.
+  *(En iPhone la app instalada no comparte datos con Safari, por eso se usa el código.)*
+- También puedes tocar **"📤 Enviar enlace"** y mandarlo por WhatsApp.
+
+A partir de ahí, lo que cambia uno aparece en los demás en unos segundos. Si un celular
+estaba cerrado, se pone al día la próxima vez que se abra mientras otro también esté abierto.
+
+## ✍️ Cómo se usa
+
+| Quieres… | Haz esto |
 |---|---|
-| `agrega leche` | Agrega 1 leche en **Lácteos y huevos** |
-| `agrega 2 leches, pan y 1 kg de manzanas` | Agrega varios productos a la vez, cada uno en su categoría |
-| `agrega una docena de huevos` | Entiende cantidades en palabras y unidades (kg, L, paquetes, latas…) |
-| `dame lista` | Lista de lo que **ya no tiene stock** (y lo que queda poco) |
-| `ayuda` | Muestra los comandos |
-
-Si el producto ya existe, la cantidad se **suma** a la que había. Para descontar
-unidades se usan los botones **− / +** de la app.
-
-> ⚠️ **Importante:** el bot se conecta a WhatsApp como un "dispositivo vinculado"
-> (igual que WhatsApp Web), usando la librería no oficial
-> [Baileys](https://github.com/WhiskeySockets/Baileys). Va contra las condiciones de
-> uso de WhatsApp y **ese número podría ser bloqueado**. Se recomienda usar un
-> **número secundario** (otro chip). Úsalo bajo tu propia responsabilidad.
-
----
-
-## 📱 Instalación en un celular Android (Termux)
-
-Todo funciona dentro del propio celular.
-
-1. Instala **Termux** desde [F-Droid](https://f-droid.org/packages/com.termux/)
-   (la versión de Play Store está desactualizada).
-2. Abre Termux y escribe:
-
-   ```bash
-   pkg update -y && pkg install -y python nodejs git
-   git clone https://github.com/TU_USUARIO/mi-despensa.git
-   cd mi-despensa
-   bash iniciar.sh --codigo 5491122334455
-   ```
-
-   Cambia `5491122334455` por **el número de WhatsApp que usará el bot**, con
-   código de país, sin `+` ni espacios. La primera vez tarda unos minutos en instalar.
-3. Aparecerá un **código de 8 letras**. En WhatsApp ve a
-   **Ajustes → Dispositivos vinculados → Vincular dispositivo →
-   Vincular con número de teléfono** y escríbelo.
-4. Abre **http://localhost:8080** en el navegador del celular. En el menú del
-   navegador elige **"Agregar a pantalla de inicio"** para tenerla como una app.
-
-Las próximas veces basta con abrir Termux y escribir:
-
-```bash
-cd mi-despensa && bash iniciar.sh
-```
-
-> Para que Android no la cierre: deja Termux abierto en segundo plano y quítale la
-> "optimización de batería" en los ajustes de Android.
-
-## 💻 Instalación en una PC con Windows
-
-1. Instala gratis:
-   - [Python](https://www.python.org/downloads/) (marca **"Add python.exe to PATH"**)
-   - [Node.js](https://nodejs.org) (versión LTS), solo si quieres el bot
-   - [Git](https://git-scm.com/download/win), lo usa el instalador del bot
-2. Descarga este proyecto (**Code → Download ZIP**) y descomprímelo.
-3. Doble clic en **`INICIAR.bat`**. Se abren dos ventanas:
-   - **Mi Despensa**: muestra la dirección para abrir la app.
-   - **Bot de WhatsApp**: muestra un **QR**. Escanéalo desde WhatsApp en
-     **Ajustes → Dispositivos vinculados → Vincular dispositivo**.
-4. Si Windows pregunta por el **Firewall**, elige **Permitir** en redes privadas.
-
-En Linux o macOS: `bash iniciar.sh`.
-
-## 👨‍👩‍👧 Usarla entre varias personas
-
-- **La app:** desde otros celulares conectados al **mismo WiFi**, abre la dirección
-  que aparece al iniciar (por ejemplo `http://192.168.1.35:8080`). En Android con
-  Termux, la IP del celular está en *Ajustes → Wi-Fi → (tu red) → Dirección IP*.
-- **El bot:** el dueño del número puede usarlo escribiéndose a sí mismo. Las demás
-  personas le escriben al número del bot y la primera vez envían:
-
-  ```
-  clave 1234
-  ```
-
-  La clave aparece en la ventana del bot al iniciar (y se guarda en
-  `bot/datos/config.json`). El bot solo responde a mensajes que empiezan por
-  `agrega`, `dame lista`, `lista` o `ayuda`: las conversaciones normales no se tocan.
+| Agregar un producto | Escribe el nombre, la cantidad y toca **Agregar**. La categoría se elige sola. |
+| Sumar o restar | Botones **−** y **+** de cada producto. |
+| Que te avise | **"Avisar si quedan ≤"**: con esa cantidad aparece *Quedan pocos*; en 0, *Sin stock*. |
+| Ver qué comprar | Arriba aparece **"Hay que reponer"**; **📋 Copiar lista** la comparte por WhatsApp. |
+| Editar o borrar | Toca el **nombre** del producto. |
+| Avisos en el celular | Toca **🔔** (con la app abierta). |
 
 ## 🔒 Privacidad
 
-- La lista de productos se guarda solo en tu equipo (`datos/despensa.db`).
-- La sesión de WhatsApp se guarda en `bot/datos/sesion/`. **No compartas esa
-  carpeta**: da acceso a tu WhatsApp. Para desvincular el bot, ciérralo desde
-  *WhatsApp → Dispositivos vinculados*.
-- Los mensajes con el bot viajan por WhatsApp como cualquier otro mensaje.
-
-## 🧩 Estructura
-
-```
-servidor.py        Servidor de la app + base de datos SQLite (solo biblioteca estándar de Python)
-public/            La app web (HTML, CSS, JS)
-  categories.js    Palabras clave de cada categoría (puedes añadir más)
-bot/               Bot de WhatsApp (Node.js + Baileys)
-  acciones.js      Comandos: agrega, dame lista, ayuda
-  interprete.js    Entiende cantidades, unidades y listas en español
-INICIAR.bat        Arranque en Windows
-iniciar.sh         Arranque en Android (Termux), Linux y macOS
-```
+- La lista se guarda **en cada celular**. No hay un servidor con tus datos.
+- Entre celulares vinculados la lista viaja **directa y cifrada** (WebRTC).
+  Para que los celulares se encuentren se usan servidores públicos gratuitos
+  ([Nostr](https://nostr.com)), que solo ven datos cifrados de conexión, nunca la lista.
+- El código de vinculación es la llave de tu lista: compártelo solo con tu familia.
+  Para dejar de compartir: **🔗 → Desvincular**.
 
 ## ❓ Problemas comunes
 
 | Problema | Solución |
 |---|---|
-| El bot dice "No puedo conectar con la app" | La app (`servidor.py`) tiene que estar encendida. Usa `INICIAR.bat` / `iniciar.sh`. |
-| El QR o el código caducó | Cierra el bot y vuelve a abrirlo: genera uno nuevo. |
-| "Se cerró la sesión" | Se desvinculó desde el celular: vuelve a vincular. |
-| Los otros celulares no abren la app | Deben estar en el mismo WiFi y usar la IP que muestra la ventana, no `localhost`. Revisa el Firewall. |
-| Un producto cayó en la categoría equivocada | Tócalo en la app para cambiarle la categoría, o añade la palabra en `public/categories.js`. |
+| Dice *"Vinculado · esperando otros dispositivos"* | La sincronización ocurre cuando **dos celulares tienen la app abierta a la vez** y con internet. |
+| No sincroniza en una red concreta | Algunas redes (de empresa o con datos móviles muy restringidos) bloquean las conexiones directas. Prueba con otro WiFi o con datos. |
+| En iPhone no se vinculó al escanear el QR | Usa el **código** dentro de la app (🔗 → "¿Te pasaron un código?"). |
+| Un producto cayó en la categoría equivocada | Tócalo y cámbiale la categoría. |
+| Borré la app y perdí la lista | Si había otro celular vinculado, vuelve a instalar, únete con el código y se recupera. |
+
+---
+
+<details>
+<summary>🛠️ Para desarrolladores</summary>
+
+App web estática (PWA), sin compilación:
+
+```
+index.html        Interfaz
+styles.css        Estilos (glassmorphism, animaciones)
+app.js            Lógica, almacenamiento local y sincronización
+categories.js     Palabras clave de cada categoría (se pueden añadir más)
+sw.js             Service worker: instalación y uso sin internet
+manifest.json     Datos de la app instalable
+icons/            Íconos
+vendor/p2p.js     trystero@0.27.0 + qrcode-generator@2.0.4 (MIT), empaquetados con esbuild
+```
+
+**Probar en local:** `python -m http.server 8080` y abre `http://localhost:8080`.
+Para simular otro dispositivo en el mismo navegador añade `?perfil=b` a la URL.
+
+**Sincronización:** cada producto tiene un id derivado de su nombre y una marca de tiempo;
+al conectarse, los dispositivos intercambian su lista y gana el cambio más reciente
+(los borrados se propagan como marcas que se eliminan a los 60 días).
+
+**Publicar cambios:** sube `VERSION` en `sw.js` para que los celulares descarguen la nueva versión.
+
+</details>
